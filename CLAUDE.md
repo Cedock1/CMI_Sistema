@@ -2552,6 +2552,48 @@ Tres eventos sin filas (caminata, Bagó, y el Despacho del 25-oct, que solo anun
 
 ---
 
+### 05-dic · Noviembre (18 al 27): 29 grabaciones y la cuarta plantilla del GAMLP
+
+Pedido de César: «¿puedes mandarlos a transcribir e ir rellenando?», con 29 audios de Descargas («son los que
+tengo hasta ahora»). Todo en `docs/Entrega_inspecciones_noviembre_GAMLP.md`.
+
+**1 · Carpetas.** Audios movidos a `gamlp-dashboards/Audios Inspecciones/11 - Noviembre/` (esa carpeta estaba
+vacía salvo el aviso `MOVIDO AL RESPALDO.md` del 21-11; ningún par del mismo tamaño). Entrega en
+`entregas/2026-11 - Inspecciones GAMLP/`. **18 h 19 min de audio transcritos en 33 min** con `transcribir_mlx.py`
+(un proceso, en segundo plano, ~33x).
+
+**2 · «Ir rellenando» = propuestas por tandas mientras transcribía.** Un vigilante avisaba cada `.txt` nuevo y
+cada 3-4 se lanzaba un subagente Sonnet con un brief común (8 tandas). El cotejo fue contra un TSV nuevo con las
+626 tareas de la DGEG **más las 333 de octubre** (`02 - Fuentes/_ref_tareas_sistema_DGEG_y_octubre.tsv`): sin eso,
+noviembre habría vuelto a dar de alta lo que octubre entregó.
+
+**3 · La plantilla: 24 inspecciones (152–175) · 65 tareas (960–1024)**, verificada leyéndola de vuelta. 64 altas +
+15 instrucciones − 14 repetidas entre tandas (`secretos/armar_eventos_noviembre.py`). 93 enriquecimientos sobre 53
+tareas del sistema, 158 descartes, 63 `verificar`, 7 plazos vencidos al 05-12. Más el `.md` del mes (29
+transcripciones, 769 mil caracteres).
+
+> ### Lo que salió mal, para no repetirlo
+> - **Los subagentes parafrasean las citas.** En las dos primeras tandas 17 de 74 `antecedente`/`cita` no estaban
+>   en el `.txt`: las reconstruían de sus notas. Se escribió un comprobador (normaliza puntuación y busca cada
+>   fragmento separado por «…» en la transcripción) y pasó a ser obligatorio en el brief. Desde la tanda 3 salieron
+>   todas literales. Quedó en **`scripts/comprobar_citas.py`**.
+> - **Un subagente leyó el archivo equivocado:** para «Jornadas de preparación para atención de desastres» abrió el
+>   de El Pedregal (los dos del 27-11, la «ó» del nombre viene descompuesta y lo buscó con glob) y escribió
+>   `propuesta_27nov_pedregal.json`, el mismo nombre que otra tanda iba a escribir. Se detectó leyendo la primera
+>   línea de los dos `.txt`. **Revisar que `_meta.fuente` sea único entre propuestas antes de consolidar.**
+> - **Las cuatro entrevistas del 18-11 salieron sin `evento_excel`** y la plantilla las mostraba con el evento vacío
+>   en el `--revisar`. Se lo puso el armador (`EVENTO`).
+> - **`compilar_transcripciones.py` ordenaba primero `23-11-206 …`** (leía el año 206). Ahora tres cifras = 2026.
+> - El log de la transcripción se llamaba `_salida_mlx.txt` y `compilar_mes.py` lo contaba como transcripción: se
+>   renombró a `.log`.
+
+**Queda abierto:**
+1. La compilación general está en el disco Respaldo: agregarle noviembre al conectarlo, y pasar allá los 18 GB de audios.
+2. Los 63 `verificar` y los 7 plazos vencidos (doc de entrega §4); la reunión con Medellín revisada por palabras clave en su primer tramo.
+3. `registrar_inspecciones.py` no conoce octubre ni noviembre.
+
+---
+
 ## Pendiente inmediato
 
 > **Al 14-ago las cifras de este bloque están viejas.** Son **434 compromisos**, no 343. El estado

@@ -58,7 +58,8 @@ def fecha_del_nombre(nombre: str):
     dia, mes = int(m.group(1)), int(m.group(2))
     if not (1 <= mes <= 12 and 1 <= dia <= 31):
         return None
-    anio = (2026 if not m.group(3)
+    # «206» (23-11-206 Mobiliario U.E. Kalajahuira) es un error de tipeo de 2026: tres cifras → 2026.
+    anio = (2026 if not m.group(3) or len(m.group(3)) == 3
             else 2000 + int(m.group(3)) if len(m.group(3)) == 2 else int(m.group(3)))
     try:
         return datetime.date(anio, mes, dia)
