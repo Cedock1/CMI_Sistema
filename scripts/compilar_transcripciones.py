@@ -41,6 +41,9 @@ DUPLICADAS = {
     '8-6- Puma.txt':
         'ATENCIÓN: es una segunda transcripción del mismo audio del Parque Urbano Central '
         '(sección 30). Comprobado por duración: 8.959,2 s contra 8.960,5 s.',
+    '03-12-26 Firma de convenio Google.txt':
+        'ATENCIÓN: es la misma grabación que «02-12-26 Firma de convenio Google» (mismo tamaño, '
+        'transcripción idéntica línea por línea). César la pasó con las dos fechas; no está claro cuál es la real.',
 }
 
 

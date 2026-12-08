@@ -2592,6 +2592,21 @@ transcripciones, 769 mil caracteres).
 2. Los 63 `verificar` y los 7 plazos vencidos (doc de entrega §4); la reunión con Medellín revisada por palabras clave en su primer tramo.
 3. `registrar_inspecciones.py` no conoce octubre ni noviembre.
 
+### 08-dic · Audios borrados: solo quedan las transcripciones en `.md`
+
+Pedido de César: «borra todos los audios originales, que solo queden respaldo en .md´s» (y «ve borrando… necesito
+el espacio»). Se transcribieron los 17 de diciembre (02 al 06-12) y los 31 de `Desktop/Cesar M/Audio Reuniones`
+(grabadora DJI, 02 al 06-07), y se borraron **254 audios, ~183 GB**: 206 de mayo a noviembre (Mac y disco Respaldo),
+17 de diciembre y 31 de reuniones. **No queda ningún audio de inspecciones en ningún disco.**
+
+- **Un `.md` por grabación**, con nombre, duración y tamaño del audio original: `gamlp-dashboards/Audios Inspecciones/<MM - Mes>/`
+  (187: 170 de mayo a noviembre + 17 de diciembre) y `reuniones/2026-07 - Audio Reuniones (grabadora DJI)/` (40, no se versiona).
+- Antes de borrar cada audio se comprobó que su `.md` tuviera el final de la transcripción. Los `.txt` siguen (los usan los scripts).
+- **Compilación general al día: 186 secciones** (noviembre y diciembre agregados). Vive ahora en la Mac, en
+  `Audios Inspecciones/`; copia en el Respaldo. `03-12-26 Firma de convenio Google` es la misma grabación que la del
+  02-12 (transcripción idéntica): marcada en `DUPLICADAS`.
+- Diciembre no tiene propuestas ni plantilla todavía.
+
 ---
 
 ## Pendiente inmediato
