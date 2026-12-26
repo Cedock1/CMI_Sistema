@@ -3,13 +3,18 @@
     python3 -I scripts/comprobar_citas.py [secretos/propuesta_XX.json ...]   # sin argumentos: todas las de noviembre
 """
 import json,glob,re,sys,os,unicodedata
-D="/Users/cesarmerida/Documents/gamlp-dashboards/Audios Inspecciones/11 - Noviembre/"
+BASE="/Users/cesarmerida/Documents/gamlp-dashboards/Audios Inspecciones/"
+DIRS=[BASE+"11 - Noviembre/",BASE+"12 - Diciembre/"]
+def fuente(n):
+    for d in DIRS:
+        if os.path.exists(d+n): return d+n
+    raise SystemExit("no encuentro la fuente: "+n)
 def norm(s):
     s=unicodedata.normalize("NFC",s).lower()
     return re.sub(r"[^\wáéíóúñü]+"," ",s).strip()
-files=sys.argv[1:] or sorted(glob.glob("/Users/cesarmerida/Documents/CMI_Sistema/secretos/propuesta_*nov_*.json"))
+files=sys.argv[1:] or sorted(glob.glob("/Users/cesarmerida/Documents/CMI_Sistema/secretos/propuesta_*nov_*.json")+glob.glob("/Users/cesarmerida/Documents/CMI_Sistema/secretos/propuesta_*dic_*.json"))
 for f in files:
-    j=json.load(open(f)); t=norm(open(D+j["_meta"]["fuente"],encoding="utf-8").read())
+    j=json.load(open(f)); t=norm(open(fuente(j["_meta"]["fuente"]),encoding="utf-8").read())
     citas=[]
     for n in j["nuevos"]:
         citas.append(("alta",n["titulo"],n.get("antecedente","")))

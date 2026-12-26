@@ -2624,15 +2624,36 @@ Pedido de César: transcribir los audios de noviembre y parte de diciembre, pone
   Compilación general: **230 secciones**, copia en el Respaldo.
 - **Arreglos:** `fecha_del_nombre` lleva un año < 2026 a 2026 (`21-11-12 … San Antonio` es del 21-11-26); `compilar_mes.py`
   toma la duración de la cabecera del `.md` cuando el audio ya no está (si no, las 29 de noviembre salían «sin audio»).
-- **Falta:** las propuestas y la plantilla de carga del GAMLP de estas 44 (y de las 17 del 02-06-12). Las «Alcalde con la
-  gente» duran 2 h 40 a 4 h cada una.
-- **Cómo retomar la plantilla** (César cerró la pestaña al terminar las transcripciones): igual que el 05-12. Subagentes
-  `sonnet` por tandas leen las transcripciones (los `.txt` de `Audios Inspecciones/11 - Noviembre` y `12 - Diciembre`) y
-  escriben `secretos/propuesta_<evento>.json`; se cotejan con `02 - Fuentes/_ref_tareas_sistema_DGEG_y_octubre.tsv` y
-  `scripts/comprobar_citas.py`; después `llenar_plantilla_gamlp.py --mes 11` (y `--mes 12`, con su
-  `secretos/plantilla_diciembre_eventos.json`, que todavía no existe), primero con `--revisar`. Sin API.
-- **Git:** `entregas/` está en `.gitignore`, así que el commit lleva solo este archivo y los tres scripts. El 17-12 el
-  control de permisos frenó ese commit; si sigue sin subir, se le pide a César que lo apruebe.
+- **Plantilla:** hecha el 26-12 (entrada siguiente).
+
+
+### 26-dic · Plantilla del GAMLP: complemento de noviembre (17 al 30) y diciembre (02 al 15)
+
+Pedido de César: «¿por qué falta? ¿lo puedes hacer?» y «sí, arranca». Todo en `docs/Entrega_inspecciones_diciembre_GAMLP.md`.
+
+- **Una sola plantilla nueva**, en `entregas/2026-12 …/01 - Entregables/`: **45 inspecciones (176–220) · 212 tareas
+  (1025–1236)**, primero las 126 de noviembre y después las 86 de diciembre. La de noviembre del 05-12 no se tocó, así
+  el GAMLP no recarga filas. Se verificó leyéndola de vuelta.
+- **58 propuestas** de 60 grabaciones, escritas por 22 subagentes Sonnet en paralelo, sin API, con el brief
+  `docs/Brief_propuestas_nov_dic_tanda_26-12.md`. **547/547 citas literales.** El nuevo `scripts/validar_propuestas.py`
+  revisa siglas, números de tarea, fechas y fuentes. La referencia de cotejo es
+  `02 - Fuentes/_ref_tareas_sistema_hasta_noviembre.tsv` (1023 tareas).
+- **Cruce** en `secretos/armar_eventos_diciembre.py`: 78 filas fuera (repetidas entre audiencias o ya en el sistema) y
+  16 observaciones.
+- **«27-11 Centro» + «Centro 2» = «27-11 Sub Centro»**: es la misma audiencia grabada por dos equipos. Queda Sub Centro
+  (`_meta.nota_fusion`).
+
+> ### Lo que salió mal, para no repetirlo
+> - **Una «Alcalde con la gente» (7000 a 11 800 líneas) leída de una vez hace que el subagente se corte**
+>   («Autocompact is thrashing»). Se cortaron dos. El método quedó en el brief, §6: tramos de 600 líneas y notas
+>   después de cada tramo.
+> - **La primera pasada de una audiencia deja la operativa corta**: 2 a 4 instrucciones donde había 10 a 14. Seis
+>   tuvieron un segundo pase completo por tramos. Desde la próxima, esos pases se lanzan desde el inicio.
+> - **En las audiencias el Alcalde repite el mismo discurso.** El cruce entre lotes es el paso que más filas quita
+>   (78 de 290).
+
+**Queda abierto:** 164 filas con `verificar`, 28 plazos vencidos al 26-12, F10 contra la tarea 217 y Tumusla contra
+la calle México (doc de entrega §4).
 
 ---
 
