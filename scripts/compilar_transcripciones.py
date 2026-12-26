@@ -64,6 +64,9 @@ def fecha_del_nombre(nombre: str):
     # «206» (23-11-206 Mobiliario U.E. Kalajahuira) es un error de tipeo de 2026: tres cifras → 2026.
     anio = (2026 if not m.group(3) or len(m.group(3)) == 3
             else 2000 + int(m.group(3)) if len(m.group(3)) == 2 else int(m.group(3)))
+    # «21-11-12 Alcalde con la gente San Antonio» (17-12): el acervo es todo de 2026; un año menor es tipeo.
+    if anio < 2026:
+        anio = 2026
     try:
         return datetime.date(anio, mes, dia)
     except ValueError:

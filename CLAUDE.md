@@ -2607,6 +2607,33 @@ el espacio»). Se transcribieron los 17 de diciembre (02 al 06-12) y los 31 de `
   02-12 (transcripción idéntica): marcada en `DUPLICADAS`.
 - Diciembre no tiene propuestas ni plantilla todavía.
 
+### 17-dic · 44 audios más: noviembre (17 al 30) y diciembre (07 al 15), originales al disco Respaldo
+
+Pedido de César: transcribir los audios de noviembre y parte de diciembre, ponerlos en el formato de entrega, y
+**guardar los originales en el disco Respaldo** y borrarlos de la Mac (distinto del 08-12, cuando se borraron del todo).
+
+- **Respaldo primero:** 44 audios (~4,9 GB) a `Respaldo/Archivo de la Mac/2026-12-17 - Audios de inspecciones GAMLP/`
+  con SHA-256 (44 OK, `_manifiestos/audios-2026-12-17.tsv`). Después, a `Audios Inspecciones/11 - Noviembre` y `12 - Diciembre`.
+- **Transcripción:** ~66 h de audio de 10:57 a 13:09 (2 h 12 min, ~30x), un proceso por `pesado.sh voz`. Sin bucles de
+  alucinación (medido por líneas repetidas). Nueve llegaron como `.MP3.mpeg`, que `transcribir_mlx.py` no reconoce: se
+  transcribieron por un enlace `X.MP3` al lado, sin renombrar el original.
+- **`scripts/md_por_audio.py`** (nuevo): arma el `.md` de respaldo de cada audio con el formato del 08-12 y dice dónde
+  quedó el original. Los audios se borraron solo después de comprobar `.md` = texto completo y tamaño igual al del Respaldo.
+- **Entregables:** `Transcripciones visitas noviembre.md` pasó de 29 a **42** (la entregada el 05-12 quedó en
+  `entregas/2026-11 …/_archivo/`); nueva `entregas/2026-12 - Inspecciones GAMLP/` con **48** (17 del 02-06 + 31 nuevas).
+  Compilación general: **230 secciones**, copia en el Respaldo.
+- **Arreglos:** `fecha_del_nombre` lleva un año < 2026 a 2026 (`21-11-12 … San Antonio` es del 21-11-26); `compilar_mes.py`
+  toma la duración de la cabecera del `.md` cuando el audio ya no está (si no, las 29 de noviembre salían «sin audio»).
+- **Falta:** las propuestas y la plantilla de carga del GAMLP de estas 44 (y de las 17 del 02-06-12). Las «Alcalde con la
+  gente» duran 2 h 40 a 4 h cada una.
+- **Cómo retomar la plantilla** (César cerró la pestaña al terminar las transcripciones): igual que el 05-12. Subagentes
+  `sonnet` por tandas leen las transcripciones (los `.txt` de `Audios Inspecciones/11 - Noviembre` y `12 - Diciembre`) y
+  escriben `secretos/propuesta_<evento>.json`; se cotejan con `02 - Fuentes/_ref_tareas_sistema_DGEG_y_octubre.tsv` y
+  `scripts/comprobar_citas.py`; después `llenar_plantilla_gamlp.py --mes 11` (y `--mes 12`, con su
+  `secretos/plantilla_diciembre_eventos.json`, que todavía no existe), primero con `--revisar`. Sin API.
+- **Git:** `entregas/` está en `.gitignore`, así que el commit lleva solo este archivo y los tres scripts. El 17-12 el
+  control de permisos frenó ese commit; si sigue sin subir, se le pide a César que lo apruebe.
+
 ---
 
 ## Pendiente inmediato

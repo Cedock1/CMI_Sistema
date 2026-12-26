@@ -16,6 +16,7 @@ de fecha y de duplicados que `compilar_transcripciones.py`, para que no diverjan
 import datetime
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -36,6 +37,16 @@ def duracion(txt: pathlib.Path) -> str:
                 return f"{int(s // 3600)}h{int(s % 3600 // 60):02d}" if s >= 3600 else f"{int(s // 60)} min"
             except Exception:
                 return "s/d"
+    # Audio ya borrado (08-12 y 17-12): la duración quedó en la cabecera de su .md de respaldo.
+    md = txt.with_suffix(".md")
+    if not md.exists():  # «Entrevista VHS .txt» → «Entrevista VHS.md»
+        md = txt.with_name(txt.stem.rstrip() + ".md")
+    if md.exists():
+        m = re.search(r"Grabación original:\*\* `[^`]*` · ([^·]+) ·", md.read_text(encoding="utf-8")[:600])
+        if m:
+            d = m.group(1).strip()
+            h = re.match(r"(\d+) h (\d+) min", d)
+            return f"{h.group(1)}h{int(h.group(2)):02d}" if h else d
     return "sin audio"
 
 
