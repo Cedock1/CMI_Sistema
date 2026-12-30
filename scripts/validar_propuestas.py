@@ -19,7 +19,9 @@ FUENTES = "/Users/cesarmerida/Documents/CMI_Sistema/entregas/2026-12 - Inspeccio
 FECHA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 siglas = {r["sigla"] for r in csv.DictReader(open(FUENTES + "_ref_siglas_MOF.tsv", encoding="utf-8"), delimiter="\t")}
-tareas = {r["nro_tarea"]: r["tarea"] for r in csv.DictReader(open(FUENTES + "_ref_tareas_sistema_hasta_noviembre.tsv", encoding="utf-8"), delimiter="\t")}
+import os
+REF = FUENTES + ("_ref_tareas_sistema_hasta_15dic.tsv" if os.path.exists(FUENTES + "_ref_tareas_sistema_hasta_15dic.tsv") else "_ref_tareas_sistema_hasta_noviembre.tsv")
+tareas = {r["nro_tarea"]: r["tarea"] for r in csv.DictReader(open(REF, encoding="utf-8"), delimiter="\t")}
 mostrar_enr = "--enr" in sys.argv
 files = [f for f in sys.argv[1:] if not f.startswith("--")]
 

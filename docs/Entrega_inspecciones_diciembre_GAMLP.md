@@ -149,3 +149,24 @@ Las propuestas, el cruce y la plantilla se hicieron el 26-12 en unos 25 minutos 
 
 - Los compromisos no están cargados en el CMI: `registrar_inspecciones.py` no conoce octubre, noviembre ni diciembre.
 - No hay grabaciones del 16 al 31 de diciembre.
+
+## Actualización del 30-12-2026 · diciembre del 15 al 24 (20 grabaciones más)
+
+César bajó de MEGA los 20 audios que faltaban (15 al 24-12) y pidió el Excel de todo diciembre para enviarlo.
+
+- **Transcripción:** 16,2 h de audio, Whisper large-v3-turbo local, de 08:15 a ~08:50. Sin bucles (la línea más
+  repetida es «Hola.» ×53, saludos sueltos). Originales en `Audios Inspecciones/12 - Diciembre/` (el disco Respaldo
+  no estaba conectado: pasan allá cuando se conecte, con SHA-256, y recién entonces se borran de la Mac).
+- **Propuestas:** 20 (`docs/Brief_propuestas_dic_tanda_30-12.md`, referencia `_ref_tareas_sistema_hasta_15dic.tsv` =
+  1023 del sistema + 212 de la plantilla del 26-12). 58 altas, 38 enriquecimientos, 124/124 citas literales.
+- **Cruce (sesión principal), 17 altas omitidas:** odontológico Camacho (1048) ×2, Salud a un Paso repetido, parqueo
+  tarifado (843), interciudad repetido, mobiliario (142/984), fibra (1011), energía 2030 (632), planta repetida,
+  centro de neurodivergencia repetido, tarifa del Puma Katari (1003) ×2, 7 mil luminarias (210) ×2, POA por pago
+  (desde 18-11), flujo de caja SITRAM (no lo asume el Alcalde), visita al Cuéretón (agenda pasada).
+- **Plantilla:** los eventos nuevos van al final; las filas del 26-12 no cambian (comprobado: 212 filas idénticas).
+  Total **63 inspecciones (176–238) · 253 tareas (1025–1277)**; nuevas: 18 inspecciones (221–238), 41 tareas
+  (1237–1277). Sin filas: 20-12 Zapatitos y 23-12 Cena Albergue (solo saludos y agradecimientos).
+- **Para revisar:** 52 altas con `verificar` (Whisper no separa voces; casi todos los plazos son propuestos);
+  plazos ya vencidos al 30-12: Saavedra (17-12), Rosario (16-12), San Pedro (19-12), encuentro neurodivergente
+  (21-12), hundimiento de la Av. del Poeta (27-12).
+- **Transcripciones visitas diciembre.md:** 68 (48 + 20). Las versiones del 26-12 quedaron en `_archivo/`.

@@ -2657,6 +2657,16 @@ la calle México (doc de entrega §4).
 
 ---
 
+
+### 30-dic · Diciembre del 15 al 24: 20 audios más, plantilla y transcripciones completas
+
+20 audios de MEGA (16,2 h) transcritos en ~35 min; 20 propuestas por 9 subagentes `sonnet` (brief
+`docs/Brief_propuestas_dic_tanda_30-12.md`); cruce en `secretos/armar_eventos_diciembre.py` (bloque `ORDEN_30`, al final
+para no mover la numeración del 26-12). Plantilla: **63 inspecciones · 253 tareas (1025–1277)**; transcripciones: **68**.
+Detalle en `docs/Entrega_inspecciones_diciembre_GAMLP.md` § «Actualización del 30-12». `validar_propuestas.py` usa ahora
+la referencia más nueva (`_ref_tareas_sistema_hasta_15dic.tsv`). **Falta:** pasar los 20 originales al disco Respaldo
+(no estaba conectado) y borrarlos de la Mac después de comprobar el SHA-256. El Excel se le envía a Willam por WhatsApp.
+
 ## Pendiente inmediato
 
 > **Al 14-ago las cifras de este bloque están viejas.** Son **434 compromisos**, no 343. El estado
